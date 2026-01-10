@@ -10,9 +10,6 @@ class OSMDatasetBuilder:
         self.output_file = output_file
 
     def load_labels(self):
-        """
-        [수정됨] 실제 파일에 있는 이름(SPAM, Import, Tagging Error)을 그대로 사용합니다.
-        """
         print(f"Loading labels from {self.label_file}...")
         try:
             df_labels = pd.read_csv(self.label_file)
@@ -31,7 +28,6 @@ class OSMDatasetBuilder:
             return 0 
 
         # 3. 실제 컬럼명을 그대로 리스트로 지정 (대소문자, 띄어쓰기 정확해야 함)
-        # 확인해주신 이름: SPAM, Import, Tagging Error
         target_cols = ['SPAM', 'Import', 'Tagging Error']
         
         for col in target_cols:
@@ -118,7 +114,7 @@ class OSMDatasetBuilder:
         # merge: features의 'changeset' 컬럼과 labels의 첫번째 컬럼을 기준으로 병합
         df_final = pd.merge(df_features, df_labels, left_on='changeset', right_on=label_id_col, how='inner')
         
-        # 만약 ID 컬럼 이름이 달라서 두 개가 생겼다면 중복 제거 (깔끔하게 정리)
+        # 만약 ID 컬럼 이름이 달라서 두 개가 생겼다면 중복 제거
         if 'changeset' != label_id_col:
             df_final = df_final.drop(columns=[label_id_col])
 
